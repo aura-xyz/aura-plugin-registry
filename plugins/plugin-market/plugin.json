@@ -1,0 +1,16 @@
+{
+  "id": "plugin-market",
+  "name": "插件市场",
+  "version": "1.0.0",
+  "description": "浏览、安装、启用与更新 Aura 插件，支持官方源、自定义 GitHub 源与本地开发目录",
+  "minAppVersion": "0.9.0",
+  "modes": ["code", "work"],
+  "permissions": ["plugin:install", "plugin:uninstall", "plugin:manage", "source:manage"],
+  "commands": [
+    { "id": "open", "label": "打开插件市场", "action": "open-view" },
+    { "id": "check-updates", "label": "检查插件更新", "action": "open-view" }
+  ],
+  "settings": [],
+  "entry": "plugin-market",
+  "sidebar": { "label": "插件市场", "icon": "Store" }
+}

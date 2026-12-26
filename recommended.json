@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "updated": "2026-12-26",
+  "plugins": [
+    {
+      "id": "plugin-market",
+      "name": "插件市场",
+      "description": "浏览、安装、启用与更新 Aura 插件，支持官方源、自定义 GitHub 源与本地开发目录",
+      "version": "1.0.0",
+      "minAppVersion": "0.9.0",
+      "changelog": "首个版本：多源插件列表与搜索、安装/卸载/启用/禁用/重载、逐项检查更新与全部更新、外部插件源管理",
+      "author": "Aura",
+      "modes": [
+        "code",
+        "work"
+      ],
+      "permissions": [
+        "plugin:install",
+        "plugin:uninstall",
+        "plugin:manage",
+        "source:manage"
+      ],
+      "source": "plugins/plugin-market.zip",
+      "sha256": "501c7fdddd5a13c1e8bfcb01c44967bb69a5589afbbbf350ea78d6c34c2ac60b"
+    }
+  ]
+}
