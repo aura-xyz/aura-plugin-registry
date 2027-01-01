@@ -40,6 +40,24 @@
       ],
       "source": "plugins/appearance-plus.zip",
       "sha256": "c785963ffdd084de849ff20204204262ccf230b373db0149a14827a0aaa8b378"
+    },
+    {
+      "id": "office-toolkit",
+      "name": "办公工具箱",
+      "description": "面向 Aura Work 的办公增强：批量文档摘要/表格提取、周报与会议纪要生成，支持产物写入工作区",
+      "version": "1.0.0",
+      "minAppVersion": "0.9.0",
+      "changelog": "首个版本：注册三个原生办公工具（批量摘要/表格提取/周报会议纪要）、通用设置分区、模板资源与工作区产物写入",
+      "author": "Aura",
+      "modes": [
+        "work"
+      ],
+      "permissions": [
+        "tools:register",
+        "workspace:write"
+      ],
+      "source": "plugins/office-toolkit.zip",
+      "sha256": "a4e056d6ca2777d504f0d14b3b9d41381f0146056008366d904c039410094dc6"
     }
   ]
 }

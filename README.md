@@ -24,12 +24,15 @@ scripts/pack.py                  打包并回填 recommended.json 的 version / 
 | `minAppVersion` | 是 | 要求的最低 Aura 版本，低于则拒绝安装 |
 | `modes` | 否 | 适用模式：`code` / `work`；缺省两者都适用 |
 | `permissions` | 否 | 申请的权限，未知权限直接拒绝，见下表 |
-| `commands` | 否 | 命令面板入口：`{ id, label, action }`，`action` 目前为 `open-view` |
+| `commands` | 否 | 命令面板入口：`{ id, label, action }`，`action` 支持 `open-view`（打开插件页）与 `open-settings`（打开设置页并定位插件设置分区） |
 | `settings` | 否 | 声明设置分区：`{ id, label, icon?, order?, panel? }`；`panel: "appearance"` 表示使用宿主通用外观面板 |
 | `entry` | 是 | 宿主页面渲染器标识（`[a-z0-9._-]`），如 `plugin-market` |
 | `sidebar` | 否 | 侧栏入口：`{ label, icon? }`，`icon` 为 lucide 图标名 |
 | `styles` | 否 | 样式覆盖入口：插件目录内 `.css` 相对路径数组（≤8 个、单个 ≤64 KB）；启用时由宿主注入 `<style data-plugin-style>`，禁用/卸载立即移除 |
 | `appearance` | 否 | 外观面板配置：插件目录内 `.json` 相对路径；与设置分区 `panel: "appearance"` 搭配，由宿主通用外观面板渲染 |
+| `settingsSchema` | 否 | 通用设置表单 schema：插件目录内 `.json` 相对路径；与设置分区 `panel: "settings"` 搭配，由宿主按 schema 渲染并持久化 |
+| `resources` | 否 | 模板/提示文本资源：插件目录内 `.md/.txt/.json` 相对路径数组（≤8 个、单个 ≤64 KB），供插件工具处理器读取 |
+| `tools` | 否 | 原生工具声明：`[{ name, label, description, handler, kind, example?, requiresApproval?, maxConsecutive? }]`；`handler` 为宿主已知处理器（当前 `office.batch_summary` / `office.batch_tables` / `office.compose_report`），`kind` 为 `read`/`write` |
 
 ### 可用权限
 
@@ -40,6 +43,8 @@ scripts/pack.py                  打包并回填 recommended.json 的 version / 
 | `plugin:manage` | 启用、禁用与重载插件 |
 | `source:manage` | 管理插件来源 |
 | `appearance:override` | 覆盖界面外观样式与主题令牌（声明 `styles` / `appearance` 资源或外观面板时必须申请） |
+| `tools:register` | 向模型注册插件原生工具（声明 `tools` 时必须申请） |
+| `workspace:write` | 通过插件工具向工作区写入产物（声明 `kind: "write"` 工具时必须申请） |
 
 ## `recommended.json`
 

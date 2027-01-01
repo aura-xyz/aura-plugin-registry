@@ -1,0 +1,54 @@
+{
+  "id": "office-toolkit",
+  "name": "办公工具箱",
+  "version": "1.0.0",
+  "description": "面向 Aura Work 的办公增强：批量文档摘要/表格提取、周报与会议纪要生成，支持产物写入工作区",
+  "minAppVersion": "0.9.0",
+  "modes": ["work"],
+  "permissions": ["tools:register", "workspace:write"],
+  "commands": [
+    { "id": "open-settings", "label": "打开办公工具箱设置", "action": "open-settings" }
+  ],
+  "settings": [
+    {
+      "id": "settings",
+      "label": "办公工具箱",
+      "icon": "Briefcase",
+      "order": 14,
+      "panel": "settings"
+    }
+  ],
+  "settingsSchema": "settings.json",
+  "resources": [
+    "templates/weekly-report.md",
+    "templates/meeting-notes.md"
+  ],
+  "tools": [
+    {
+      "name": "office_batch_summary",
+      "label": "批量文档摘要",
+      "description": "对选定或目录内的多个文档（md/txt/docx/xlsx/pdf）批量提取摘要；支持 paths 数组或工作区目录 dir，遵守插件设置中的批量上限、摘要长度与输出格式。",
+      "handler": "office.batch_summary",
+      "kind": "read",
+      "example": "{\"paths\": [\"/docs/周报.docx\", \"/docs/数据.xlsx\"]} 或 {\"dir\": \"/docs\"}"
+    },
+    {
+      "name": "office_batch_tables",
+      "label": "批量表格提取",
+      "description": "从 xlsx 工作表或 Markdown 文档中的表格批量提取数据并输出 Markdown 表格；docx/pdf 未识别到结构化表格时附正文节选并注明。",
+      "handler": "office.batch_tables",
+      "kind": "read",
+      "example": "{\"paths\": [\"/data/销售.xlsx\", \"/notes/table.md\"]}"
+    },
+    {
+      "name": "office_compose_report",
+      "label": "生成周报/会议纪要",
+      "description": "结合 notes、参考文档（source_paths 或 dir 扫描）与插件模板生成结构化周报或会议纪要；默认自动写入工作区产物目录（设置 autoWrite / 参数 write 可控制），写入会先请求用户审批。",
+      "handler": "office.compose_report",
+      "kind": "write",
+      "example": "{\"template\": \"weekly\", \"title\": \"第 3 周周报\", \"notes\": \"本周完成…\", \"source_paths\": [\"/work/a.md\"]}",
+      "requiresApproval": true
+    }
+  ],
+  "entry": "office-toolkit"
+}

@@ -1,0 +1,85 @@
+{
+  "title": "办公工具箱",
+  "description": "配置批量文档处理与周报/会议纪要生成行为；设置保存在本机，禁用插件时保留、卸载时清理。",
+  "sections": [
+    {
+      "title": "输出",
+      "fields": [
+        {
+          "id": "format",
+          "kind": "select",
+          "label": "默认输出格式",
+          "description": "批量摘要、周报与会议纪要的默认输出格式（表格提取始终输出 Markdown 表格）",
+          "options": [
+            { "value": "markdown", "label": "Markdown" },
+            { "value": "text", "label": "纯文本" }
+          ],
+          "default": "markdown"
+        },
+        {
+          "id": "summaryLength",
+          "kind": "select",
+          "label": "摘要长度",
+          "description": "每个文档摘要的字符上限：简短约 300 / 标准约 800 / 详细约 1800",
+          "options": [
+            { "value": "short", "label": "简短（约 300 字）" },
+            { "value": "standard", "label": "标准（约 800 字）" },
+            { "value": "detailed", "label": "详细（约 1800 字）" }
+          ],
+          "default": "standard"
+        },
+        {
+          "id": "template",
+          "kind": "select",
+          "label": "默认模板",
+          "description": "生成周报 / 会议纪要未显式指定 template 时使用的模板",
+          "options": [
+            { "value": "weekly", "label": "周报" },
+            { "value": "meeting", "label": "会议纪要" }
+          ],
+          "default": "weekly"
+        }
+      ]
+    },
+    {
+      "title": "批量与产物",
+      "fields": [
+        {
+          "id": "batchLimit",
+          "kind": "number",
+          "label": "批量文件上限",
+          "description": "单次批量摘要、表格提取或参考资料数量上限（1–20）",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "default": 6
+        },
+        {
+          "id": "autoWrite",
+          "kind": "boolean",
+          "label": "自动写入产物目录",
+          "description": "生成周报 / 会议纪要时自动写入工作区产物文件；关闭后只返回内容",
+          "default": true
+        },
+        {
+          "id": "outputDir",
+          "kind": "text",
+          "label": "产物目录",
+          "description": "工作区内的相对目录；写入的产物会出现在右侧「文档产物」面板",
+          "default": "outputs",
+          "placeholder": "outputs",
+          "maxLength": 120
+        },
+        {
+          "id": "ignoreDirs",
+          "kind": "text",
+          "label": "忽略目录",
+          "description": "按目录扫描文档时跳过的目录名，逗号分隔",
+          "default": ".git,node_modules,dist,out",
+          "placeholder": ".git,node_modules,dist,out",
+          "maxLength": 400
+        }
+      ]
+    }
+  ]
+}
