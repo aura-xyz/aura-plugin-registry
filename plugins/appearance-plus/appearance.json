@@ -1,0 +1,238 @@
+{
+  "title": "外观增强",
+  "description": "自定义背景、预设主题与圆角、面板透明度、界面密度、字号缩放；设置仅保存在本机，禁用插件即移除覆盖，卸载会清理已保存的外观设置。",
+  "presets": [
+    {
+      "id": "default",
+      "name": "默认",
+      "description": "沿用 Aura 现有主题与强调色"
+    },
+    {
+      "id": "light",
+      "name": "浅色",
+      "description": "干净明亮的浅色主题",
+      "theme": "light",
+      "tokens": {
+        "light": {
+          "--bg-canvas": "#ffffff",
+          "--bg-sidebar": "#f7f8fa",
+          "--bg-subtle": "#f1f3f6",
+          "--bg-muted": "#eaedf1",
+          "--bg-elevated": "#ffffff",
+          "--border-subtle": "#e9ecf1",
+          "--border-default": "#d9dee6",
+          "--border-strong": "#c2c9d4",
+          "--text-primary": "#0f172a",
+          "--text-secondary": "#475569",
+          "--text-tertiary": "#5b677a",
+          "--text-inverse": "#ffffff",
+          "--overlay": "rgba(15, 23, 42, 0.32)"
+        }
+      }
+    },
+    {
+      "id": "dark",
+      "name": "深色",
+      "description": "低亮度深色主题，长时间使用更柔和",
+      "theme": "dark",
+      "tokens": {
+        "dark": {
+          "--bg-canvas": "#0b0d12",
+          "--bg-sidebar": "#10131a",
+          "--bg-subtle": "#151923",
+          "--bg-muted": "#1d2230",
+          "--bg-elevated": "#131720",
+          "--border-subtle": "#232a38",
+          "--border-default": "#2f3747",
+          "--border-strong": "#3f4a5f",
+          "--text-primary": "#f3f5f9",
+          "--text-secondary": "#a8b0bf",
+          "--text-tertiary": "#8b93a3",
+          "--text-inverse": "#0b0d12",
+          "--overlay": "rgba(0, 0, 0, 0.6)"
+        }
+      }
+    },
+    {
+      "id": "soft",
+      "name": "柔和",
+      "description": "暖色纸感表面，降低纯白刺眼感",
+      "tokens": {
+        "light": {
+          "--bg-canvas": "#fbfaf8",
+          "--bg-sidebar": "#f5f2ee",
+          "--bg-subtle": "#f2eee8",
+          "--bg-muted": "#e9e3db",
+          "--bg-elevated": "#fffdf9",
+          "--border-subtle": "#e6dfd5",
+          "--border-default": "#d5ccc0",
+          "--border-strong": "#b8ad9e",
+          "--text-primary": "#1f1a15",
+          "--text-secondary": "#574c40",
+          "--text-tertiary": "#6b5f52",
+          "--text-inverse": "#ffffff",
+          "--overlay": "rgba(31, 26, 21, 0.32)"
+        },
+        "dark": {
+          "--bg-canvas": "#141210",
+          "--bg-sidebar": "#1a1714",
+          "--bg-subtle": "#201c18",
+          "--bg-muted": "#2a241f",
+          "--bg-elevated": "#1c1815",
+          "--border-subtle": "#2e2823",
+          "--border-default": "#3c342d",
+          "--border-strong": "#544a40",
+          "--text-primary": "#f5efe8",
+          "--text-secondary": "#c9bfb4",
+          "--text-tertiary": "#a89d91",
+          "--text-inverse": "#141210",
+          "--overlay": "rgba(0, 0, 0, 0.6)"
+        }
+      }
+    },
+    {
+      "id": "eyecare",
+      "name": "护眼",
+      "description": "低蓝绿纸色调，缓解长时间阅读疲劳",
+      "tokens": {
+        "light": {
+          "--bg-canvas": "#f4f8ee",
+          "--bg-sidebar": "#eef4e5",
+          "--bg-subtle": "#e9f0df",
+          "--bg-muted": "#dde7cf",
+          "--bg-elevated": "#f9fcf5",
+          "--border-subtle": "#d3dfc3",
+          "--border-default": "#c1d1ac",
+          "--border-strong": "#a7bb8e",
+          "--text-primary": "#1a2414",
+          "--text-secondary": "#3f4d34",
+          "--text-tertiary": "#56664a",
+          "--text-inverse": "#ffffff",
+          "--overlay": "rgba(26, 36, 20, 0.32)"
+        },
+        "dark": {
+          "--bg-canvas": "#0f150d",
+          "--bg-sidebar": "#121a10",
+          "--bg-subtle": "#172114",
+          "--bg-muted": "#1e2a1a",
+          "--bg-elevated": "#131c11",
+          "--border-subtle": "#24301f",
+          "--border-default": "#2e3d27",
+          "--border-strong": "#3f5335",
+          "--text-primary": "#eef4e8",
+          "--text-secondary": "#b9c6ad",
+          "--text-tertiary": "#93a386",
+          "--text-inverse": "#0f150d",
+          "--overlay": "rgba(0, 0, 0, 0.6)"
+        }
+      }
+    },
+    {
+      "id": "contrast",
+      "name": "高对比",
+      "description": "纯黑/纯白表面与更深文字，强光环境更清晰",
+      "tokens": {
+        "light": {
+          "--bg-canvas": "#ffffff",
+          "--bg-sidebar": "#ffffff",
+          "--bg-subtle": "#f2f2f2",
+          "--bg-muted": "#e6e6e6",
+          "--bg-elevated": "#ffffff",
+          "--border-subtle": "#9ca3af",
+          "--border-default": "#6b7280",
+          "--border-strong": "#374151",
+          "--text-primary": "#000000",
+          "--text-secondary": "#1f2937",
+          "--text-tertiary": "#374151",
+          "--text-inverse": "#ffffff",
+          "--overlay": "rgba(0, 0, 0, 0.55)"
+        },
+        "dark": {
+          "--bg-canvas": "#000000",
+          "--bg-sidebar": "#000000",
+          "--bg-subtle": "#0a0a0a",
+          "--bg-muted": "#141414",
+          "--bg-elevated": "#050505",
+          "--border-subtle": "#9ca3af",
+          "--border-default": "#d1d5db",
+          "--border-strong": "#f3f4f6",
+          "--text-primary": "#ffffff",
+          "--text-secondary": "#f3f4f6",
+          "--text-tertiary": "#e5e7eb",
+          "--text-inverse": "#000000",
+          "--overlay": "rgba(0, 0, 0, 0.7)"
+        }
+      }
+    }
+  ],
+  "background": {
+    "label": "背景",
+    "description": "选择纯色或上传本地图片；图片会自动压缩后保存在本机",
+    "colors": [
+      "#ffffff",
+      "#f6f7fb",
+      "#f2f7f1",
+      "#f7f1e8",
+      "#eef3f9",
+      "#12141a",
+      "#1b1d24",
+      "#0f1714"
+    ],
+    "image": {
+      "accept": ["image/png", "image/jpeg", "image/webp"],
+      "maxBytes": 4194304,
+      "maxSide": 1920,
+      "maxOutputBytes": 700000
+    }
+  },
+  "controls": [
+    {
+      "id": "radius",
+      "kind": "range",
+      "label": "圆角",
+      "description": "卡片、弹窗与面板的圆角大小",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px",
+      "token": "--ap-radius"
+    },
+    {
+      "id": "panelOpacity",
+      "kind": "range",
+      "label": "面板不透明度",
+      "description": "侧栏与主面板的不透明程度；过低会削弱文字对比度，已限制下限",
+      "min": 0.88,
+      "max": 1,
+      "step": 0.02,
+      "default": 1,
+      "unit": "%",
+      "token": "--ap-panel-opacity"
+    },
+    {
+      "id": "density",
+      "kind": "range",
+      "label": "界面密度",
+      "description": "整体间距缩放，紧凑或宽松",
+      "min": 0.85,
+      "max": 1.15,
+      "step": 0.05,
+      "default": 1,
+      "unit": "×",
+      "token": "--ap-density"
+    },
+    {
+      "id": "fontScale",
+      "kind": "range",
+      "label": "字号缩放",
+      "description": "按比例整体缩放界面字号（与外观页的三档字号叠加）",
+      "min": 0.85,
+      "max": 1.25,
+      "step": 0.05,
+      "default": 1,
+      "unit": "×",
+      "token": "--ap-font-scale"
+    }
+  ]
+}

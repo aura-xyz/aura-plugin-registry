@@ -1,0 +1,88 @@
+/*
+ * Aura 官方插件 appearance-plus 的样式钩子。
+ *
+ * 宿主只负责设置 data-plugin-appearance / data-ap-preset 属性与 --ap-* 变量；
+ * 具体令牌映射、圆角、密度、字号缩放、背景与面板透明效果都在这里完成。
+ * 禁用或卸载插件后宿主会移除 <style data-plugin-style="appearance-plus">
+ * 以及所有 data-plugin-appearance / --ap-* / 预设令牌变量，不残留覆盖。
+ */
+
+html[data-plugin-appearance="appearance-plus"] {
+  /* 密度：Tailwind v4 间距工具类基于 --spacing */
+  --spacing: calc(0.25rem * var(--ap-density, 1));
+
+  /* 字号缩放：覆盖 Tailwind 字号令牌（正文/输入框/代码块等统一生效） */
+  --text-xs: calc(12px * var(--ap-font-scale, 1));
+  --text-xs--line-height: calc(18px * var(--ap-font-scale, 1));
+  --text-sm: calc(13px * var(--ap-font-scale, 1));
+  --text-sm--line-height: calc(20px * var(--ap-font-scale, 1));
+  --text-base: calc(14px * var(--ap-font-scale, 1));
+  --text-base--line-height: calc(22px * var(--ap-font-scale, 1));
+  --text-md: calc(16px * var(--ap-font-scale, 1));
+  --text-md--line-height: calc(26px * var(--ap-font-scale, 1));
+  --text-lg: calc(16px * var(--ap-font-scale, 1));
+  --text-lg--line-height: calc(24px * var(--ap-font-scale, 1));
+  --text-xl: calc(20px * var(--ap-font-scale, 1));
+  --text-xl--line-height: calc(28px * var(--ap-font-scale, 1));
+
+  /* 圆角：以 --ap-radius 为基准派生整套圆角阶梯 */
+  --radius-xs: calc(var(--ap-radius, 16px) * 0.25);
+  --radius-sm: calc(var(--ap-radius, 16px) * 0.375);
+  --radius-md: calc(var(--ap-radius, 16px) * 0.5);
+  --radius-lg: calc(var(--ap-radius, 16px) * 0.75);
+  --radius-xl: var(--ap-radius, 16px);
+  --radius-card: var(--ap-radius, 16px);
+  --radius-tag: calc(var(--ap-radius, 16px) * 0.375);
+}
+
+/* 背景：纯色 / 本地图片（图片由宿主压缩为 data URL 写入 --ap-bg-image） */
+html[data-plugin-appearance="appearance-plus"] body {
+  background-color: var(--ap-bg-color, var(--bg-canvas));
+  background-image: linear-gradient(
+      var(--ap-scrim, transparent),
+      var(--ap-scrim, transparent)
+    ),
+    var(--ap-bg-image, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* 图片背景加同色系遮罩：最坏情况下（纯黑/纯白图片）正文与用户气泡仍满足 AA */
+html[data-plugin-appearance="appearance-plus"][data-ap-has-image="true"] {
+  --ap-scrim: rgba(255, 255, 255, 0.84);
+}
+html[data-plugin-appearance="appearance-plus"].dark[data-ap-has-image="true"] {
+  --ap-scrim: rgba(10, 10, 10, 0.84);
+}
+
+/* 根容器透明，让 body 背景透出；主区与侧栏按面板不透明度叠加在背景上 */
+html[data-plugin-appearance="appearance-plus"] .bg-canvas {
+  background-color: transparent;
+}
+
+html[data-plugin-appearance="appearance-plus"] main.bg-surface {
+  background-color: color-mix(
+    in srgb,
+    var(--surface) calc(var(--ap-panel-opacity, 1) * 100%),
+    transparent
+  );
+}
+
+html[data-plugin-appearance="appearance-plus"] aside,
+html[data-plugin-appearance="appearance-plus"] aside.bg-sidebar {
+  background-color: color-mix(
+    in srgb,
+    var(--chrome-bg, var(--bg-sidebar)) calc(var(--ap-panel-opacity, 1) * 100%),
+    transparent
+  );
+}
+
+/* 字号缩放也覆盖通过行内变量设置的正文字号与用户气泡 */
+html[data-plugin-appearance="appearance-plus"] .md,
+html[data-plugin-appearance="appearance-plus"] .bg-bubble-user {
+  font-size: calc(
+    var(--dsw-alias-font-size-content, 16px) * var(--ap-font-scale, 1)
+  );
+}

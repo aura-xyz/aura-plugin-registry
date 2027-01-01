@@ -1,0 +1,22 @@
+{
+  "id": "appearance-plus",
+  "name": "外观增强",
+  "version": "1.0.0",
+  "description": "自定义背景、预设主题与圆角、面板透明度、密度、字号缩放，全部外观设置集中在设置页",
+  "minAppVersion": "0.9.0",
+  "modes": ["code", "work"],
+  "permissions": ["appearance:override"],
+  "commands": [],
+  "settings": [
+    {
+      "id": "appearance",
+      "label": "外观增强",
+      "icon": "Palette",
+      "order": 12,
+      "panel": "appearance"
+    }
+  ],
+  "styles": ["theme.css"],
+  "appearance": "appearance.json",
+  "entry": "appearance-plus"
+}

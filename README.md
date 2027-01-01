@@ -25,9 +25,11 @@ scripts/pack.py                  打包并回填 recommended.json 的 version / 
 | `modes` | 否 | 适用模式：`code` / `work`；缺省两者都适用 |
 | `permissions` | 否 | 申请的权限，未知权限直接拒绝，见下表 |
 | `commands` | 否 | 命令面板入口：`{ id, label, action }`，`action` 目前为 `open-view` |
-| `settings` | 否 | 声明设置分区：`{ id, label, icon?, order? }` |
+| `settings` | 否 | 声明设置分区：`{ id, label, icon?, order?, panel? }`；`panel: "appearance"` 表示使用宿主通用外观面板 |
 | `entry` | 是 | 宿主页面渲染器标识（`[a-z0-9._-]`），如 `plugin-market` |
 | `sidebar` | 否 | 侧栏入口：`{ label, icon? }`，`icon` 为 lucide 图标名 |
+| `styles` | 否 | 样式覆盖入口：插件目录内 `.css` 相对路径数组（≤8 个、单个 ≤64 KB）；启用时由宿主注入 `<style data-plugin-style>`，禁用/卸载立即移除 |
+| `appearance` | 否 | 外观面板配置：插件目录内 `.json` 相对路径；与设置分区 `panel: "appearance"` 搭配，由宿主通用外观面板渲染 |
 
 ### 可用权限
 
@@ -37,6 +39,7 @@ scripts/pack.py                  打包并回填 recommended.json 的 version / 
 | `plugin:uninstall` | 卸载插件 |
 | `plugin:manage` | 启用、禁用与重载插件 |
 | `source:manage` | 管理插件来源 |
+| `appearance:override` | 覆盖界面外观样式与主题令牌（声明 `styles` / `appearance` 资源或外观面板时必须申请） |
 
 ## `recommended.json`
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-26",
+  "updated": "2027-01-01",
   "plugins": [
     {
       "id": "plugin-market",
@@ -22,6 +22,24 @@
       ],
       "source": "plugins/plugin-market.zip",
       "sha256": "501c7fdddd5a13c1e8bfcb01c44967bb69a5589afbbbf350ea78d6c34c2ac60b"
+    },
+    {
+      "id": "appearance-plus",
+      "name": "外观增强",
+      "description": "自定义背景、预设主题与圆角、面板透明度、密度、字号缩放，全部外观设置集中在设置页",
+      "version": "1.0.0",
+      "minAppVersion": "0.9.0",
+      "changelog": "首个版本：背景纯色/本地图片、六套预设主题、圆角/面板不透明度/密度/字号缩放与恢复默认",
+      "author": "Aura",
+      "modes": [
+        "code",
+        "work"
+      ],
+      "permissions": [
+        "appearance:override"
+      ],
+      "source": "plugins/appearance-plus.zip",
+      "sha256": "c785963ffdd084de849ff20204204262ccf230b373db0149a14827a0aaa8b378"
     }
   ]
 }
